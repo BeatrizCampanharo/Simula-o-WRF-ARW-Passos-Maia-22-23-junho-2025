@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WRF-ARW 22–23/06/2025 — Passos Maia – SC (FSC7116)</title>
+<style>
+:root { --bg:#0b132b; --card:#131e3a; --border:#2e4066; --txt:#f8fafc; --muted:#94a3b8; --cyan:#38bdf8; --amber:#fbbf24; }
+* { box-sizing:border-box; } body { margin:0; font:16px/1.6 system-ui,sans-serif; background:var(--bg); color:var(--txt); padding:24px; }
+main { max-width:1180px; margin:0 auto; display:grid; gap:22px; }
+.hero, section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 26px; }
+h1 { margin:0 0 8px; font-size:28px; } h2 { margin:0 0 14px; font-size:20px; color:var(--cyan); border-bottom:1px solid var(--border); padding-bottom:6px; }
+.badge { display:inline-block; background:#1e293b; border:1px solid var(--amber); color:var(--amber); padding:3px 10px; border-radius:999px; font-size:13px; font-weight:700; margin-bottom:10px; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:14px; }
+.kpi { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:12px 14px; } .kpi b { display:block; font-size:22px; color:var(--cyan); }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; } .grid4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+figure { margin:0; background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:10px; } figure img { width:100%; border-radius:6px; display:block; }
+figcaption { margin-top:6px; font-size:13.5px; color:var(--muted); }
+table { width:100%; border-collapse:collapse; background:#0f172a; border-radius:8px; overflow:hidden; margin-top:8px; }
+th, td { border:1px solid var(--border); padding:8px 10px; font-size:14px; } th { background:#1e293b; color:var(--cyan); text-align:left; }
+.abas { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.btn3d { background:#0f172a; color:var(--txt); border:1px solid var(--border); border-radius:6px; padding:6px 12px; cursor:pointer; font:inherit; font-size:14px; }
+.btn3d.ativo { background:#0284c7; border-color:var(--cyan); font-weight:700; }
+iframe { width:100%; height:620px; border:1px solid var(--border); border-radius:8px; background:#fff; }
+a { color:var(--cyan); text-decoration:none; font-weight:600; } code { background:#0f172a; padding:2px 5px; border-radius:4px; color:var(--amber); font-size:13.5px; }
+.links { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; } .links a { background:#0f172a; border:1px solid var(--border); padding:8px 13px; border-radius:8px; font-size:14px; }
+</style></head><body><main>
+<div class="hero">
+  <span class="badge">UFSC • FSC7116 Meteorologia de Mesoescala • Seminário Final (Parte 2: WRF-ARW 3D)</span>
+  <h1>Simulação WRF-ARW — Passos Maia – SC (22–23/06/2025)</h1>
+  <p><b>Observação:</b> Tornado na madrugada de 23/06/2025 (~00:48–00:54 BRT / 03:45 UTC no radar de Chapecó, danos em área rural e assentamentos). Rodada explícita (<code>18 / 6 / 2 km</code>) com <b>Milbrandt-Yau 2 momentos</b> (<code>mp_physics = 9</code>) e ERA5 (<code>3 h</code>).</p>
+  <div class="kpis">
+    <div class="kpi"><span>Pico REFL_10CM (01:30Z)</span><b>82,1 dBZ</b><small>Alvo: 68,8 dBZ (19,7 km)</small></div>
+    <div class="kpi"><span>Ascendente Máxima (W)</span><b>20,9 m/s</b><small>a 84,4 km da cidade</small></div>
+    <div class="kpi"><span>QGRAUP / QHAIL / SLW</span><b>7,49 / 4,50 / 5,67</b><small>máximos em g/kg no d03</small></div>
+    <div class="kpi"><span>Chuva / HAILCAST Solo</span><b>124,4 / 21,9 mm</b><small>Cidade: 67,4 / 0,0 mm</small></div>
+  </div>
+  <div class="links">
+    <a href="apresentacao_parte1.html">Apresentação Web (Parte 1)</a>
+    <a href="index_parte1.html">Página Parte 1 (Sondagens)</a>
+    <a href="apresentacao/apresentacao_meso_passosmaia_23jun2025.pdf">Slides PDF (Parte 1)</a>
+    <a href="apresentacao/apresentacao_parte1_lab_passosmaia_23jun2025.pdf">Slides PDF (Parte 1)</a>
+    <a href="apresentacao/apresentacao_wrf_passosmaia_23jun2025.pdf">Apresentação PDF (10 Slides)</a>
+    <a href="apresentacao/apresentacao_wrf_passosmaia_23jun2025.pptx">Slides (.pptx)</a>
+    <a href="apresentacao_parte2.html">Apresentação Web</a>
+    <a href="RELATORIO_RODADA.md">RELATORIO_RODADA.md</a>
+    <a href="wps/namelist.wps">namelist.wps</a>
+    <a href="rodadas/r1_passosmaia_23jun2025/namelist.input">namelist.input</a>
+  </div>
+</div>
+<section><h2>1. Domínios Aninhados e Evolução Temporal (d03, 2 km)</h2>
+  <div class="grid2">
+    <figure><img src="figuras/dominios.png" alt="Domínios WRF"><figcaption>Aninhamento Lambert 18 / 6 / 2 km (58×58 / 79×79 / 97×97) centrado em Passos Maia – SC.</figcaption></figure>
+    <figure><img src="figuras/serie_temporal.png" alt="Série temporal d03"><figcaption>Evolução de REFL_10CM, W, QGRAUP e QHAIL no d03 (2025-06-22_12:00:00 → 2025-06-23_12:00:00 UTC).</figcaption></figure>
+  </div>
+  <table><thead><tr><th>Componente</th><th>Opção</th><th>Justificativa</th></tr></thead><tbody>
+    <tr><td>Microfísica</td><td><code>mp_physics = 9</code> (Milbrandt-Yau)</td><td>2 momentos com separação explícita de graupel (<code>QGRAUP</code>) e granizo (<code>QHAIL</code>).</td></tr>
+    <tr><td>Cumulus</td><td><code>cu_physics = 3, 0, 0</code></td><td>Grell-Freitas apenas no d01 (18 km); desligado em d02/d03 para convecção explícita.</td></tr>
+    <tr><td>CLP / Superfície / Radiação</td><td>YSU (1) / MM5 (1) / Noah (2) / RRTMG (4)</td><td>Fluxos turbulentos, cobertura de nuvens (<code>icloud = 1</code>), <code>do_radar_ref = 1</code> e <code>hailcast_opt = 0,0,1</code>.</td></tr>
+  </tbody></table>
+</section>
+<section><h2>2. Visualização 3D por Hidrometeoro (z = (PH + PHB)/9,81)</h2>
+  <div class="grid4">
+    <figure><img src="figuras/3d_QCLOUD.png" alt="3D QCLOUD"><figcaption>QCLOUD ≥ 0,10 g/kg (máx 2,23)</figcaption></figure>
+    <figure><img src="figuras/3d_QRAIN.png" alt="3D QRAIN"><figcaption>QRAIN ≥ 0,50 g/kg (máx 5,46)</figcaption></figure>
+    <figure><img src="figuras/3d_QICE.png" alt="3D QICE"><figcaption>QICE ≥ 0,05 g/kg (máx 0,93)</figcaption></figure>
+    <figure><img src="figuras/3d_QSNOW.png" alt="3D QSNOW"><figcaption>QSNOW ≥ 0,10 g/kg (máx 3,67)</figcaption></figure>
+    <figure><img src="figuras/3d_QGRAUP.png" alt="3D QGRAUP"><figcaption>QGRAUP ≥ 0,50 g/kg (máx 7,49)</figcaption></figure>
+    <figure><img src="figuras/3d_QHAIL.png" alt="3D QHAIL"><figcaption>QHAIL ≥ 0,10 g/kg (máx 4,50)</figcaption></figure>
+    <figure><img src="figuras/3d_SLW.png" alt="3D SLW"><figcaption>SLW ≥ 0,20 g/kg (máx 5,67)</figcaption></figure>
+    <figure><img src="figuras/3d_todos.png" alt="3D Todos"><figcaption>Todos combinados + SLW (exagero 3×)</figcaption></figure>
+  </div>
+  <div class="abas" style="margin-top:14px">
+    <button type="button" onclick="troca3d('todos', this)" class="btn3d ativo">Todos + SLW</button>
+    <button type="button" onclick="troca3d('QCLOUD', this)" class="btn3d">QCLOUD</button>
+    <button type="button" onclick="troca3d('QRAIN', this)" class="btn3d">QRAIN</button>
+    <button type="button" onclick="troca3d('QICE', this)" class="btn3d">QICE</button>
+    <button type="button" onclick="troca3d('QSNOW', this)" class="btn3d">QSNOW</button>
+    <button type="button" onclick="troca3d('QGRAUP', this)" class="btn3d">QGRAUP</button>
+    <button type="button" onclick="troca3d('QHAIL', this)" class="btn3d">QHAIL</button>
+    <button type="button" onclick="troca3d('SLW', this)" class="btn3d">SLW</button>
+  </div>
+  <iframe id="frame3d" src="3d/todos.html" title="Hidrometeoros 3D Interativos"></iframe>
+</section>
+<section><h2>3. Corte Vertical e Tabela Auditada (2025-06-23_01:30:01 UTC)</h2>
+  <div class="grid2">
+    <figure><img src="figuras/corte_vertical.png" alt="Corte vertical"><figcaption>Corte O–L em W máx (20,9 m/s) com isotermas 0, −20 e −40 °C.</figcaption></figure>
+    <div><table><thead><tr><th>Hidrometeoro</th><th style="text-align:right">Máx (g/kg)</th><th style="text-align:right">z (km)</th><th style="text-align:right">T (°C)</th><th style="text-align:right">P (hPa)</th><th style="text-align:right">Limiar</th></tr></thead><tbody><tr><td><code>QCLOUD</code> — Nuvem</td><td style='text-align:right'><b>2,228</b></td><td style='text-align:right'>6,00</td><td style='text-align:right'>-10,7</td><td style='text-align:right'>480,6</td><td style='text-align:right'>0,10</td></tr><tr><td><code>QRAIN</code> — Chuva</td><td style='text-align:right'><b>5,459</b></td><td style='text-align:right'>4,09</td><td style='text-align:right'>1,0</td><td style='text-align:right'>610,8</td><td style='text-align:right'>0,50</td></tr><tr><td><code>QICE</code> — Gelo</td><td style='text-align:right'><b>0,934</b></td><td style='text-align:right'>9,58</td><td style='text-align:right'>-37,9</td><td style='text-align:right'>293,2</td><td style='text-align:right'>0,05</td></tr><tr><td><code>QSNOW</code> — Neve</td><td style='text-align:right'><b>3,668</b></td><td style='text-align:right'>8,42</td><td style='text-align:right'>-28,1</td><td style='text-align:right'>345,7</td><td style='text-align:right'>0,10</td></tr><tr><td><code>QGRAUP</code> — Graupel</td><td style='text-align:right'><b>7,492</b></td><td style='text-align:right'>8,39</td><td style='text-align:right'>-25,4</td><td style='text-align:right'>347,7</td><td style='text-align:right'>0,50</td></tr><tr><td><code>QHAIL</code> — Granizo</td><td style='text-align:right'><b>4,498</b></td><td style='text-align:right'>2,68</td><td style='text-align:right'>7,7</td><td style='text-align:right'>726,5</td><td style='text-align:right'>0,10</td></tr><tr><td><code>SLW</code> — Água super-resfriada</td><td style='text-align:right'><b>5,675</b></td><td style='text-align:right'>4,67</td><td style='text-align:right'>-2,3</td><td style='text-align:right'>567,6</td><td style='text-align:right'>0,20</td></tr></tbody></table></div>
+  </div>
+</section>
+<section><h2>4. Refletividade, Chuva/HAILCAST e Análise Física</h2>
+  <div class="grid2">
+    <figure><img src="figuras/refletividade.png" alt="Refletividade composta"><figcaption>REFL_10CM no alvo (2025-06-23_03:45:00 UTC: 68,8 dBZ) e no pico (2025-06-23_01:30:01 UTC: 82,1 dBZ).</figcaption></figure>
+    <figure><img src="figuras/chuva_granizo_d03.png" alt="Chuva e HAILCAST"><figcaption>Chuva acumulada (máx 124,4 mm) e HAILCAST_DIAM_MAX (máx 21,87 mm).</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Comparação com a observação:</b> Excelente acerto espacial às 03:45 UTC (68,76 dBZ a apenas 19,7 km de Passos Maia), com pico de intensidade 2h15min antes (01:30 UTC, 82,08 dBZ a 84,0 km a oeste).</li>
+    <li><b>Microfísica e Emanuel (1994):</b> <code>SLW</code> (5,67 g/kg) sustentou <code>QGRAUP</code> (7,49 g/kg) e <code>QHAIL</code> (4,50 g/kg); o carregamento de água condensada modula a flutuabilidade como no processo reversível de Emanuel.</li>
+  </ul>
+</section>
+</main>
+<script>function troca3d(nome,btn){document.getElementById('frame3d').src='3d/'+nome+'.html';document.querySelectorAll('.btn3d').forEach(b=>b.classList.remove('ativo'));btn.classList.add('ativo');}</script>
+</body></html>
