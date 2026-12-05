@@ -1,0 +1,33 @@
+# Arquivos grandes / brutos de simulação WRF e WPS (não versionar)
+wrfout_*
+wrfrst_*
+wrfbdy_*
+wrfinput_*
+met_em*
+geo_em*
+FILE:*
+PL:*
+SFC:*
+ERA5:*
+
+# Reanálise e arquivos compactados
+*.grib
+*.grib2
+*.nc
+*.tar
+*.tar.gz
+*.zip
+*.vts
+
+# Logs de execução WRF/MPI
+rsl.out.*
+rsl.error.*
+wrf.log
+real.log
+
+# Ambientes e temporários Python/Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
